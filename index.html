@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tony BELLAL — Administrateur Systèmes, Réseaux & Infrastructure</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #263349;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #34d399;
+      --amber: #fbbf24;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 1.25rem;
+    }
+    .container { max-width: 1060px; margin: 0 auto; }
+    header {
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+    .dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; }
+    h1 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 0.75rem; }
+    .subtitle { font-size: 1.15rem; color: var(--muted); max-width: 780px; margin-bottom: 1.75rem; }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--surface-hover); }
+
+    section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 1.55rem; margin-bottom: 1.5rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.5rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; color: var(--text); }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+    }
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .project-type {
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--amber);
+    }
+    .project-type.homelab { color: var(--purple); }
+    .project-details { margin: 0.5rem 0 1rem; padding-left: 1.15rem; color: var(--muted); font-size: 0.92rem; }
+    .project-details li { margin-bottom: 0.45rem; }
+    .project-details strong { color: var(--text); }
+    .card-footer { margin-top: 1.25rem; padding-top: 0.85rem; border-top: 1px solid var(--border); }
+    .card-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .card-link:hover { text-decoration: underline; }
+
+    .cert-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1.1rem 1.35rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.85rem;
+    }
+    .cert-badge {
+      font-size: 0.8rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--amber);
+      font-weight: 600;
+    }
+    footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-status"><span class="dot"></span> Disponible — Aix-en-Provence / Marseille / Toulon / Télétravail</div>
+      <h1>Tony BELLAL</h1>
+      <p class="subtitle">
+        <strong>Administrateur Systèmes, Réseaux & Infrastructure IT</strong> — Spécialisé dans le déploiement d'infrastructures résilientes, la virtualisation open source (Proxmox / XCP-ng), le durcissement sécurité (IAM, Bastion, Audit AD) et l'automatisation.
+      </p>
+      <div class="cta-group">
+        <a href="#projets" class="btn btn-primary">Explorer mes projets</a>
+        <a href="https://github.com/Tony-BELLAL" target="_blank" class="btn btn-secondary">GitHub</a>
+        <a href="www.linkedin.com/in/tony-bellal" target="_blank" class="btn btn-secondary">LinkedIn</a>
+        <a href="mailto:tony83149@gmail.com" class="btn btn-secondary">Me contacter</a>
+      </div>
+    </header>
+
+    <section id="competences">
+      <h2>Compétences Techniques</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <h3>Virtualisation, Cloud & Automatisation</h3>
+            <p>Migration d'hyperviseurs, haute disponibilité, réplication et provisionnement automatisé.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Proxmox VE</span>
+            <span class="tag">XCP-ng</span>
+            <span class="tag">VMware ESXi</span>
+            <span class="tag">Cloud OVH</span>
+            <span class="tag">Cloud-Init</span>
+            <span class="tag">Docker</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Systèmes, Réseaux & Supervision</h3>
+            <p>Architecture réseau complète, services d'infrastructure critiques et observabilité.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Windows Server / AD</span>
+            <span class="tag">Linux (Debian / Ubuntu)</span>
+            <span class="tag">DNS / Proxy / Reverse Proxy</span>
+            <span class="tag">VPN & Firewall</span>
+            <span class="tag">Zabbix</span>
+            <span class="tag">Grafana</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Cybersécurité, IAM & Sauvegarde</h3>
+            <p>Gestion centralisée des identités, bastion d'administration, durcissement et PRA.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Keycloak (SSO)</span>
+            <span class="tag">Teleport (Bastion)</span>
+            <span class="tag">PingCastle (Audit AD)</span>
+            <span class="tag">Fail2ban</span>
+            <span class="tag">Sauvegarde & Réplication</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projets">
+      <h2>Réalisations Techniques & Projets</h2>
+      <div class="grid-2">
+
+        <!-- PROJET 1 -->
+        <article class="card">
+          <div>
+            <div class="project-meta">
+              <span class="project-type">Infrastructure & Sécurité</span>
+              <span>Projet Pro / Architecture Complète</span>
+            </div>
+            <h3>Conception & Déploiement d'une Infrastructure Système, Réseau et IAM Sécurisée</h3>
+            <p>Architecture complète bâtie de zéro intégrant annuaire, services réseau, bastion d'accès, SSO, supervision et plan de reprise d'activité.</p>
+            <ul class="project-details">
+              <li><strong>Systèmes & Automatisation :</strong> Déploiement automatisé de VMs via <strong>Cloud-Init</strong>, annuaire <strong>Active Directory</strong>, DNS interne et serveurs web derrière Proxy / Reverse Proxy.</li>
+              <li><strong>Sécurité & IAM :</strong> Gestion centralisée des identités avec <strong>Keycloak</strong>, accès administrateurs sécurisés via bastion <strong>Teleport</strong>, durcissement réseau (fermeture des ports, règles Firewall, VPN, <strong>Fail2ban</strong>) et audit de sécurité AD via <strong>PingCastle</strong>.</li>
+              <li><strong>MCO & Résilience :</strong> Supervision temps réel sous <strong>Zabbix & Grafana</strong>, politique de sauvegarde, réplication inter-nœuds et redondance des services critiques.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Active Directory</span>
+              <span class="tag">Keycloak</span>
+              <span class="tag">Teleport</span>
+              <span class="tag">PingCastle</span>
+              <span class="tag">Zabbix / Grafana</span>
+              <span class="tag">Cloud-Init</span>
+              <span class="tag">Reverse Proxy / VPN</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="[Lien GitHub projet 1]" target="_blank" class="card-link">Voir l'architecture & les procédures sur GitHub →</a>
+          </div>
+        </article>
+
+        <!-- PROJET 2 -->
+        <article class="card">
+          <div>
+            <div class="project-meta">
+              <span class="project-type">Virtualisation & Migration</span>
+              <span>Projet Pro</span>
+            </div>
+            <h3>Migration d'Hyperviseurs VMware vers Proxmox VE & XCP-ng</h3>
+            <p>Étude comparative et migration d'infrastructures virtualisées propriétaires vers des solutions open source souveraines et pérennes.</p>
+            <ul class="project-details">
+              <li><strong>Cadrage & Benchmark :</strong> Analyse des besoins (stockage partagé, haute disponibilité, sauvegardes) et évaluation des architectures <strong>Proxmox VE</strong> et <strong>XCP-ng</strong> face à VMware ESXi.</li>
+              <li><strong>Migration des charges :</strong> Conversion des disques virtuels (VMDK vers QCOW2/VHD), re-configuration des interfaces réseau/pilotes et validation de l'intégrité des VMs Linux et Windows.</li>
+              <li><strong>Résultat :</strong> Réduction des coûts de licence tout en conservant les fonctionnalités de cluster, snapshots, réplication et sauvegarde incrémentale.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Proxmox VE</span>
+              <span class="tag">XCP-ng</span>
+              <span class="tag">VMware ESXi</span>
+              <span class="tag">Haute Disponibilité</span>
+              <span class="tag">Réplication</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="[Lien GitHub projet 2]" target="_blank" class="card-link">Consulter le guide de migration sur GitHub →</a>
+          </div>
+        </article>
+
+        <!-- PROJET 3 -->
+        <article class="card">
+          <div>
+            <div class="project-meta">
+              <span class="project-type">Cloud & Hébergement</span>
+              <span>Projet Entrepreneurial</span>
+            </div>
+            <h3>Déploiement d'une Infrastructure Cloud d'Entreprise sur OVH</h3>
+            <p>Mise en place complète du socle technique d'une entreprise hébergé sur infrastructure cloud OVH.</p>
+            <ul class="project-details">
+              <li><strong>Architecture Cloud :</strong> Provisionnement d'instances virtualisées sur <strong>OVHcloud</strong>, configuration réseau et sécurisation des accès publics.</li>
+              <li><strong>Services Métier :</strong> Déploiement et hébergement du site web vitrine/applicatif, gestion des zones DNS (SPF, DKIM, DMARC) et serveur de messagerie professionnelle.</li>
+              <li><strong>Continuité d'activité :</strong> Automatisation des sauvegardes externalisées et tests de restauration pour garantir la disponibilité des données.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">OVHcloud</span>
+              <span class="tag">Virtualisation</span>
+              <span class="tag">Serveur Web</span>
+              <span class="tag">DNS / Mail</span>
+              <span class="tag">Backup</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="[Lien GitHub projet 3]" target="_blank" class="card-link">Voir la documentation technique →</a>
+          </div>
+        </article>
+
+        <!-- PROJET 4 -->
+        <article class="card">
+          <div>
+            <div class="project-meta">
+              <span class="project-type homelab">Homelab & Auto-hébergement</span>
+              <span>Projet Perso</span>
+            </div>
+            <h3>Serveur Domestique Auto-hébergé, Domotique & Cloud Privé</h3>
+            <p>Conception d'un environnement homelab permanent permettant de tester des architectures en conditions réelles et d'auto-héberger des services personnels.</p>
+            <ul class="project-details">
+              <li><strong>Services auto-hébergés :</strong> Déploiement d'un cloud privé (<strong>Drive</strong>) pour la synchronisation de fichiers, d'un serveur multimédia <strong>Plex</strong> et d'une centrale domotique <strong>Home Assistant</strong>.</li>
+              <li><strong>Accès distant & Automatisation :</strong> Interconnexion sécurisée via <strong>VPN</strong> pour l'administration et l'accès mobile sans exposition directe des ports, et scénarios d'automatisation avancés.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Home Assistant</span>
+              <span class="tag">Plex</span>
+              <span class="tag">Cloud Drive</span>
+              <span class="tag">VPN</span>
+              <span class="tag">Automatisation</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="[Lien GitHub projet 4]" target="_blank" class="card-link">Voir la stack Homelab sur GitHub →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="certifications">
+      <h2>Trajectoire & Certifications (Plan CPF)</h2>
+      <div class="cert-item">
+        <div>
+          <strong>Microsoft Certified: Azure Administrator Associate (AZ-104) / Hybrid Server</strong>
+          <div style="color: var(--muted); font-size: 0.9rem;">Administration d'infrastructures hybrides, identités, réseaux virtuels et sauvegarde cloud.</div>
+        </div>
+        <span class="cert-badge">En préparation (CPF)</span>
+      </div>
+      <div class="cert-item">
+        <div>
+          <strong>Administration Linux & Sécurité Réseau (LPIC-1 / CCNA)</strong>
+          <div style="color: var(--muted); font-size: 0.9rem;">Durcissement systèmes Linux, routage, commutation et sécurité périmétrique.</div>
+        </div>
+        <span class="cert-badge">Objectif 2026</span>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Tony BELLAL — Administrateur Systèmes & Réseaux • Région Sud (Aix-en-Provence / Marseille / Toulon)</p>
+    </footer>
+  </div>
+</body>
+</html>
