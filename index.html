@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tony Bellal — Administrateur Systèmes & Sécurité Informatique</title>
+  <title>Tony Bellal — Administrateur Systèmes &amp; Sécurité Informatique</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -117,7 +117,7 @@
 
     section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
     h2 { font-size: 1.55rem; margin-bottom: 1.5rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 1.5rem; }
 
     .card {
@@ -134,8 +134,94 @@
     .card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; color: var(--text); }
     .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
 
-    .about-list { list-style: none; display: grid; gap: 0.65rem; color: var(--muted); font-size: 0.96rem; }
+    .about-list { list-style: none; display: grid; gap: 0.7rem; color: var(--muted); font-size: 0.96rem; padding-left: 0; }
+    .about-list li { text-indent: 0; }
     .about-list strong { color: var(--text); }
+    .diploma-level {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+      font-weight: 700;
+    }
+
+    /* Flashcards Recto / Verso pour Compétences Techniques */
+    .flip-card {
+      perspective: 1200px;
+      min-height: 410px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 410px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flip-face:hover { border-color: var(--accent); }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+    .flip-trigger {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: transparent;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+    }
+    .flip-trigger:hover { text-decoration: underline; }
+
+    /* Barres de progression au verso */
+    .skill-bars { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem; overflow-y: auto; padding-right: 0.2rem; }
+    .skill-bar-item { display: flex; flex-direction: column; gap: 0.28rem; }
+    .skill-bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .skill-bar-header span:last-child { color: var(--accent); font-weight: 600; }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      border-radius: 999px;
+    }
 
     .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
     .tag {
@@ -210,7 +296,6 @@
       max-width: 440px;
       width: 100%;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-      position: relative;
     }
     .modal-header {
       display: flex;
@@ -259,8 +344,9 @@
     @media (max-width: 640px) {
       .hero-top { flex-direction: column-reverse; align-items: flex-start; }
       .avatar-circle { width: 104px; height: 104px; min-width: 104px; }
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
       h1 { font-size: 2rem; }
+      .flip-card, .flip-inner { min-height: 440px; }
     }
   </style>
 </head>
@@ -280,8 +366,8 @@
           </p>
           <div class="cta-group">
             <a href="#projets" class="btn btn-primary">Explorer mes projets</a>
-            <a href="[Lien GitHub]" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
-            <a href="[Ton lien LinkedIn complet avec https://]" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+            <a href="https://github.com/Tony-BELLAL" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+            <a href="https://www.linkedin.com/in/tony-bellal" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
             <button type="button" id="openContactBtn" class="btn btn-secondary">Me contacter</button>
           </div>
         </div>
@@ -301,74 +387,201 @@
         <div class="card">
           <h3>Parcours &amp; Formation</h3>
           <ul class="about-list">
-            <li><strong>Formation en cours (2026) :</strong> Expert en Architecture Systèmes-Réseaux et Sécurité Informatique — Niveau 7 (Alternance 2i Academy, Aix-en-Provence).</li>
-            <li><strong>Diplômes obtenus :</strong> Titre Niveau 6 Administrateur Infrastructure Sécurisé (2025, 2i Academy) &amp; Titre Niveau 5 Technicien Supérieur Système et Réseau (2023, WebForce3 Toulon).</li>
+            <li><strong>Formation en cours (2026) :</strong> Expert en Architecture Systèmes-Réseaux et Sécurité Informatique — <span class="diploma-level">Niveau 7</span> (Alternance 2i Academy, Aix-en-Provence).</li>
+            <li><strong>Diplôme obtenu (2025) :</strong> Titre professionnel Administrateur Infrastructure Sécurisé — <span class="diploma-level">Niveau 6</span> (Alternance 2i Academy, Aix-en-Provence).</li>
+            <li><strong>Diplôme obtenu (2023) :</strong> Titre professionnel Technicien Supérieur Système et Réseau — <span class="diploma-level">Niveau 5</span> (WebForce3, Toulon).</li>
             <li><strong>Langues :</strong> Anglais (Niveau B1).</li>
           </ul>
         </div>
         <div class="card">
           <h3>Expériences &amp; Mobilité</h3>
           <ul class="about-list">
-            <li><strong>RTM (2026–2027) :</strong> Mise en place d'un PoC pour le remplacement de l'infrastructure de virtualisation VMware et suivi de projet sur l'année.</li>
-            <li><strong>EDF (2023–2025) :</strong> Gestion de projet, rédaction de fiches techniques et reporting hebdomadaire (DSI &amp; Télécoms).</li>
-            <li><strong>PHAR 83 (Oct. 2022) :</strong> Maintenance réseau/informatique, fonctionnement serveur et création réseau pour un nouvel établissement.</li>
-            <li><strong>Disponibilité &amp; Mobilité :</strong> Disponible en février 2027, basé à Bras (83149), permis B et A, véhiculé.</li>
+            <li><strong>RTM (2026–2027) :</strong> Mise en place d'un PoC pour le remplacement de l'infrastructure de virtualisation VMware et suivi de projet tout au long d'une année.</li>
+            <li><strong>EDF (2023–2025) :</strong> Gestion de projet, création de fiches techniques et reporting hebdomadaire (Direction des services informatiques et télécoms).</li>
+            <li><strong>PHAR 83 (Oct. 2022) :</strong> Maintenance réseaux et informatique, fonctionnement de serveur et création d'un réseau pour un nouvel établissement.</li>
+            <li><strong>Mobilité :</strong> Basé à Bras (83149), permis B et A, véhiculé.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- BLOC 3 : COMPÉTENCES TECHNIQUES -->
+    <!-- BLOC 3 : COMPÉTENCES TECHNIQUES (FLASHCARDS RECTO / VERSO) -->
     <section id="competences">
       <h2>Compétences Techniques</h2>
       <div class="grid-3">
-        <div class="card">
-          <div>
-            <h3>Virtualisation, Cloud &amp; Automatisation</h3>
-            <p>Migration d'hyperviseurs, haute disponibilité, réplication et provisionnement automatisé.</p>
-          </div>
-          <div class="tags">
-            <span class="tag">Proxmox</span>
-            <span class="tag">XCP-ng</span>
-            <span class="tag">VMware</span>
-            <span class="tag">AWS / Azure / OVH</span>
-            <span class="tag">Cloud-Init</span>
-            <span class="tag">Docker</span>
+
+        <!-- CARTE 1 : SYSTÈME -->
+        <div class="flip-card" id="card-systeme">
+          <div class="flip-inner">
+            <div class="flip-face">
+              <div>
+                <h3>Système</h3>
+                <p>Administration d'OS, virtualisation, conteneurisation, cloud, automatisation et supervision.</p>
+                <div class="tags">
+                  <span class="tag">Windows Server / AD</span>
+                  <span class="tag">Linux</span>
+                  <span class="tag">Proxmox / XCP-ng</span>
+                  <span class="tag">VMware</span>
+                  <span class="tag">AWS / Azure / OVH</span>
+                  <span class="tag">Docker</span>
+                  <span class="tag">Cloud-Init</span>
+                  <span class="tag">Zabbix / Nagios / Grafana</span>
+                </div>
+              </div>
+              <button type="button" class="flip-trigger" data-target="card-systeme">
+                <span>Retourner la carte →</span>
+              </button>
+            </div>
+
+            <div class="flip-face flip-back">
+              <div>
+                <h3>Système — Niveaux par solution</h3>
+                <div class="skill-bars">
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Windows Server &amp; AD</span><span>80%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Linux</span><span>65%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 65%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Proxmox / XCP-ng / VMware</span><span>75%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Cloud (AWS, Azure, OVH)</span><span>60%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 60%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Docker &amp; Cloud-Init</span><span>65%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 65%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Zabbix / Nagios / Grafana</span><span>70%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="flip-trigger" data-target="card-systeme">
+                <span>← Voir les compétences</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="card">
-          <div>
-            <h3>Systèmes, Réseaux &amp; Supervision</h3>
-            <p>Architecture réseau complète, services d'infrastructure critiques et observabilité.</p>
-          </div>
-          <div class="tags">
-            <span class="tag">Windows Server / AD</span>
-            <span class="tag">Linux</span>
-            <span class="tag">DNS / Proxy / Reverse Proxy</span>
-            <span class="tag">VPN &amp; Firewall</span>
-            <span class="tag">Zabbix / Nagios</span>
-            <span class="tag">Grafana</span>
+        <!-- CARTE 2 : RÉSEAUX -->
+        <div class="flip-card" id="card-reseaux">
+          <div class="flip-inner">
+            <div class="flip-face">
+              <div>
+                <h3>Réseaux</h3>
+                <p>Architecture réseau, résolution de noms, filtrage des flux, accès distants et publication web.</p>
+                <div class="tags">
+                  <span class="tag">DNS</span>
+                  <span class="tag">Serveur Web</span>
+                  <span class="tag">Proxy</span>
+                  <span class="tag">Reverse Proxy</span>
+                  <span class="tag">VPN</span>
+                  <span class="tag">Règles Firewall</span>
+                </div>
+              </div>
+              <button type="button" class="flip-trigger" data-target="card-reseaux">
+                <span>Retourner la carte →</span>
+              </button>
+            </div>
+
+            <div class="flip-face flip-back">
+              <div>
+                <h3>Réseaux — Niveaux par solution</h3>
+                <div class="skill-bars">
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>DNS</span><span>75%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Serveur Web</span><span>70%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Proxy &amp; Reverse Proxy</span><span>70%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>VPN</span><span>75%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Règles Firewall</span><span>75%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="flip-trigger" data-target="card-reseaux">
+                <span>← Voir les compétences</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="card">
-          <div>
-            <h3>Cybersécurité, IAM &amp; Sauvegarde</h3>
-            <p>Gestion centralisée des identités, bastion d'administration, durcissement et redondance.</p>
-          </div>
-          <div class="tags">
-            <span class="tag">Keycloak</span>
-            <span class="tag">Teleport</span>
-            <span class="tag">PingCastle</span>
-            <span class="tag">Fail2ban</span>
-            <span class="tag">Sauvegarde &amp; Réplication</span>
+        <!-- CARTE 3 : CYBERSÉCURITÉ -->
+        <div class="flip-card" id="card-cyber">
+          <div class="flip-inner">
+            <div class="flip-face">
+              <div>
+                <h3>Cybersécurité</h3>
+                <p>Gestion des identités, accès privilégiés, audit de sécurité, durcissement et continuité.</p>
+                <div class="tags">
+                  <span class="tag">Keycloak</span>
+                  <span class="tag">Teleport</span>
+                  <span class="tag">PingCastle</span>
+                  <span class="tag">Fail2ban</span>
+                  <span class="tag">Fermeture des ports</span>
+                  <span class="tag">Sauvegarde &amp; Réplication</span>
+                </div>
+              </div>
+              <button type="button" class="flip-trigger" data-target="card-cyber">
+                <span>Retourner la carte →</span>
+              </button>
+            </div>
+
+            <div class="flip-face flip-back">
+              <div>
+                <h3>Cybersécurité — Niveaux par solution</h3>
+                <div class="skill-bars">
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Keycloak (IAM / SSO)</span><span>70%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Teleport (Bastion)</span><span>70%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>PingCastle (Audit AD)</span><span>75%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Fail2ban &amp; Fermeture ports</span><span>80%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Sauvegarde &amp; Réplication</span><span>75%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="flip-trigger" data-target="card-cyber">
+                <span>← Voir les compétences</span>
+              </button>
+            </div>
           </div>
         </div>
+
       </div>
     </section>
 
-    <!-- BLOC 4 : PROJETS -->
+    <!-- BLOC 4 : RÉALISATIONS TECHNIQUES & PROJETS -->
     <section id="projets">
       <h2>Réalisations Techniques &amp; Projets</h2>
       <div class="grid-2">
@@ -394,7 +607,7 @@
             </div>
           </div>
           <div class="card-footer">
-            <a href="[Lien GitHub projet 1]" target="_blank" rel="noopener noreferrer" class="card-link">Voir sur GitHub →</a>
+            <a href="https://github.com/Tony-BELLAL" target="_blank" rel="noopener noreferrer" class="card-link">Voir sur GitHub →</a>
           </div>
         </article>
 
@@ -418,7 +631,7 @@
             </div>
           </div>
           <div class="card-footer">
-            <a href="[Lien GitHub projet 2]" target="_blank" rel="noopener noreferrer" class="card-link">Voir sur GitHub →</a>
+            <a href="https://github.com/Tony-BELLAL" target="_blank" rel="noopener noreferrer" class="card-link">Voir sur GitHub →</a>
           </div>
         </article>
 
@@ -443,7 +656,7 @@
             </div>
           </div>
           <div class="card-footer">
-            <a href="[Lien GitHub projet 3]" target="_blank" rel="noopener noreferrer" class="card-link">Voir sur GitHub →</a>
+            <a href="https://github.com/Tony-BELLAL" target="_blank" rel="noopener noreferrer" class="card-link">Voir sur GitHub →</a>
           </div>
         </article>
 
@@ -468,7 +681,7 @@
             </div>
           </div>
           <div class="card-footer">
-            <a href="[Lien GitHub projet 4]" target="_blank" rel="noopener noreferrer" class="card-link">Voir sur GitHub →</a>
+            <a href="https://github.com/Tony-BELLAL" target="_blank" rel="noopener noreferrer" class="card-link">Voir sur GitHub →</a>
           </div>
         </article>
       </div>
@@ -518,6 +731,7 @@
   </div>
 
   <script>
+    // Modale contact
     const openBtn = document.getElementById("openContactBtn");
     const closeBtn = document.getElementById("closeContactBtn");
     const modal = document.getElementById("contactModal");
@@ -548,6 +762,15 @@
           btn.textContent = "Copié !";
           setTimeout(() => { btn.textContent = old; }, 1500);
         });
+      });
+    });
+
+    // Flashcards recto / verso
+    document.querySelectorAll(".flip-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const cardId = trigger.getAttribute("data-target");
+        const card = document.getElementById(cardId);
+        if (card) card.classList.toggle("flipped");
       });
     });
   </script>
