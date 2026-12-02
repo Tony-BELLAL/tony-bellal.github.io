@@ -262,6 +262,7 @@
     .card-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
     .card-link:hover { text-decoration: underline; }
 
+    /* Certifications */
     .cert-item {
       display: flex;
       justify-content: space-between;
@@ -273,14 +274,19 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       margin-bottom: 0.85rem;
+      transition: border-color 0.2s;
     }
+    .cert-item:hover { border-color: var(--accent); }
+    .cert-title { color: var(--text); font-weight: 700; font-size: 1rem; }
+    .cert-desc { color: var(--muted); font-size: 0.9rem; margin-top: 0.2rem; }
     .cert-badge {
       font-size: 0.8rem;
-      padding: 0.28rem 0.7rem;
+      padding: 0.28rem 0.75rem;
       border-radius: 999px;
       background: rgba(251, 191, 36, 0.15);
       color: var(--amber);
       font-weight: 600;
+      white-space: nowrap;
     }
 
     /* Fenêtre modale / encadré "Me contacter" */
@@ -717,15 +723,48 @@
       </div>
     </section>
 
-    <!-- BLOC 6 : CERTIFICATIONS CPF -->
+    <!-- BLOC 6 : TRAJECTOIRE & CERTIFICATIONS -->
     <section id="certifications">
-      <h2>Trajectoire &amp; Certifications (CPF)</h2>
+      <h2>Trajectoire &amp; Certifications</h2>
+
       <div class="cert-item">
         <div>
-          <strong>Certifications en préparation via le CPF</strong>
-          <div style="color: var(--muted); font-size: 0.9rem;">Montée en compétences ciblée Cloud, Systèmes, Réseaux et Sécurité.</div>
+          <div class="cert-title">Microsoft Certified: Azure Administrator Associate (AZ-104)</div>
+          <div class="cert-desc">Administration cloud hybride, réseaux virtuels, stockage, calcul et identités Azure.</div>
         </div>
-        <span class="cert-badge">À venir (CPF)</span>
+        <span class="cert-badge">En préparation</span>
+      </div>
+
+      <div class="cert-item">
+        <div>
+          <div class="cert-title">Microsoft Certified: Identity and Access Administrator Associate (SC-300)</div>
+          <div class="cert-desc">Gestion des identités et des accès (IAM), authentification, gouvernance et sécurisation des identités.</div>
+        </div>
+        <span class="cert-badge">En préparation</span>
+      </div>
+
+      <div class="cert-item">
+        <div>
+          <div class="cert-title">LPIC-1 / Red Hat Certified System Administrator (RHCSA)</div>
+          <div class="cert-desc">Administration avancée des systèmes Linux, gestion des services, stockage et sécurité opérationnelle.</div>
+        </div>
+        <span class="cert-badge">En préparation</span>
+      </div>
+
+      <div class="cert-item">
+        <div>
+          <div class="cert-title">Cisco Certified Network Associate (CCNA)</div>
+          <div class="cert-desc">Routage, commutation, segmentation réseau, services IP et fondamentaux de sécurité réseau.</div>
+        </div>
+        <span class="cert-badge">En préparation</span>
+      </div>
+
+      <div class="cert-item">
+        <div>
+          <div class="cert-title">CompTIA Security+</div>
+          <div class="cert-desc">Architecture sécurisée, gestion des menaces, durcissement d'infrastructures et réponse aux incidents.</div>
+        </div>
+        <span class="cert-badge">En préparation</span>
       </div>
     </section>
 
