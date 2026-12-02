@@ -127,14 +127,14 @@
       padding: 1.6rem;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       transition: transform 0.2s, border-color 0.2s;
     }
     .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; color: var(--text); }
+    .card h3 { font-size: 1.2rem; margin-bottom: 1rem; color: var(--text); }
     .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
 
-    .about-list { list-style: none; display: grid; gap: 0.7rem; color: var(--muted); font-size: 0.96rem; padding-left: 0; }
+    .about-list { list-style: none; display: grid; gap: 0.75rem; color: var(--muted); font-size: 0.96rem; padding-left: 0; }
     .about-list li { text-indent: 0; }
     .about-list strong { color: var(--text); }
     .diploma-level {
@@ -175,6 +175,7 @@
       justify-content: space-between;
     }
     .flip-face:hover { border-color: var(--accent); }
+    .flip-face h3 { margin-bottom: 0.6rem; }
     .flip-back {
       transform: rotateY(180deg);
     }
@@ -199,8 +200,8 @@
     .flip-trigger:hover { text-decoration: underline; }
 
     /* Barres de progression au verso */
-    .skill-bars { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem; overflow-y: auto; padding-right: 0.2rem; }
-    .skill-bar-item { display: flex; flex-direction: column; gap: 0.28rem; }
+    .skill-bars { display: flex; flex-direction: column; gap: 0.72rem; margin-top: 0.5rem; overflow-y: auto; padding-right: 0.2rem; }
+    .skill-bar-item { display: flex; flex-direction: column; gap: 0.25rem; }
     .skill-bar-header {
       display: flex;
       justify-content: space-between;
@@ -303,7 +304,7 @@
       align-items: center;
       margin-bottom: 1.25rem;
     }
-    .modal-header h3 { font-size: 1.25rem; }
+    .modal-header h3 { font-size: 1.25rem; margin-bottom: 0; }
     .close-btn {
       background: transparent;
       border: none;
@@ -420,11 +421,9 @@
                 <div class="tags">
                   <span class="tag">Windows Server / AD</span>
                   <span class="tag">Linux</span>
-                  <span class="tag">Proxmox / XCP-ng</span>
-                  <span class="tag">VMware</span>
-                  <span class="tag">AWS / Azure / OVH</span>
-                  <span class="tag">Docker</span>
-                  <span class="tag">Cloud-Init</span>
+                  <span class="tag">Proxmox / XCP-ng / VMware</span>
+                  <span class="tag">Cloud</span>
+                  <span class="tag">Docker &amp; Cloud-Init</span>
                   <span class="tag">Zabbix / Nagios / Grafana</span>
                 </div>
               </div>
@@ -438,28 +437,28 @@
                 <h3>Système — Niveaux par solution</h3>
                 <div class="skill-bars">
                   <div class="skill-bar-item">
-                    <div class="skill-bar-header"><span>Windows Server &amp; AD</span><span>80%</span></div>
-                    <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+                    <div class="skill-bar-header"><span>Windows Server &amp; AD</span><span>70%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
                   </div>
                   <div class="skill-bar-item">
                     <div class="skill-bar-header"><span>Linux</span><span>65%</span></div>
                     <div class="progress-track"><div class="progress-fill" style="width: 65%;"></div></div>
                   </div>
                   <div class="skill-bar-item">
-                    <div class="skill-bar-header"><span>Proxmox / XCP-ng / VMware</span><span>75%</span></div>
-                    <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
-                  </div>
-                  <div class="skill-bar-item">
-                    <div class="skill-bar-header"><span>Cloud (AWS, Azure, OVH)</span><span>60%</span></div>
-                    <div class="progress-track"><div class="progress-fill" style="width: 60%;"></div></div>
-                  </div>
-                  <div class="skill-bar-item">
-                    <div class="skill-bar-header"><span>Docker &amp; Cloud-Init</span><span>65%</span></div>
+                    <div class="skill-bar-header"><span>Proxmox / XCP-ng / VMware</span><span>65%</span></div>
                     <div class="progress-track"><div class="progress-fill" style="width: 65%;"></div></div>
                   </div>
                   <div class="skill-bar-item">
-                    <div class="skill-bar-header"><span>Zabbix / Nagios / Grafana</span><span>70%</span></div>
-                    <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
+                    <div class="skill-bar-header"><span>Cloud</span><span>50%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 50%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Docker &amp; Cloud-Init</span><span>55%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 55%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Zabbix / Nagios / Grafana</span><span>65%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 65%;"></div></div>
                   </div>
                 </div>
               </div>
@@ -480,8 +479,7 @@
                 <div class="tags">
                   <span class="tag">DNS</span>
                   <span class="tag">Serveur Web</span>
-                  <span class="tag">Proxy</span>
-                  <span class="tag">Reverse Proxy</span>
+                  <span class="tag">Proxy &amp; Reverse Proxy</span>
                   <span class="tag">VPN</span>
                   <span class="tag">Règles Firewall</span>
                 </div>
@@ -496,24 +494,24 @@
                 <h3>Réseaux — Niveaux par solution</h3>
                 <div class="skill-bars">
                   <div class="skill-bar-item">
-                    <div class="skill-bar-header"><span>DNS</span><span>75%</span></div>
-                    <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
+                    <div class="skill-bar-header"><span>DNS</span><span>45%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 45%;"></div></div>
                   </div>
                   <div class="skill-bar-item">
                     <div class="skill-bar-header"><span>Serveur Web</span><span>70%</span></div>
                     <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
                   </div>
                   <div class="skill-bar-item">
-                    <div class="skill-bar-header"><span>Proxy &amp; Reverse Proxy</span><span>70%</span></div>
-                    <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
+                    <div class="skill-bar-header"><span>Proxy / Reverse Proxy</span><span>50%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 50%;"></div></div>
                   </div>
                   <div class="skill-bar-item">
-                    <div class="skill-bar-header"><span>VPN</span><span>75%</span></div>
-                    <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
+                    <div class="skill-bar-header"><span>VPN</span><span>55%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 55%;"></div></div>
                   </div>
                   <div class="skill-bar-item">
-                    <div class="skill-bar-header"><span>Règles Firewall</span><span>75%</span></div>
-                    <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
+                    <div class="skill-bar-header"><span>Règles Firewall</span><span>45%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 45%;"></div></div>
                   </div>
                 </div>
               </div>
@@ -535,8 +533,7 @@
                   <span class="tag">Keycloak</span>
                   <span class="tag">Teleport</span>
                   <span class="tag">PingCastle</span>
-                  <span class="tag">Fail2ban</span>
-                  <span class="tag">Fermeture des ports</span>
+                  <span class="tag">Fail2ban &amp; Ports</span>
                   <span class="tag">Sauvegarde &amp; Réplication</span>
                 </div>
               </div>
@@ -550,24 +547,24 @@
                 <h3>Cybersécurité — Niveaux par solution</h3>
                 <div class="skill-bars">
                   <div class="skill-bar-item">
-                    <div class="skill-bar-header"><span>Keycloak (IAM / SSO)</span><span>70%</span></div>
+                    <div class="skill-bar-header"><span>Keycloak</span><span>55%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 55%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>Teleport</span><span>60%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 60%;"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <div class="skill-bar-header"><span>PingCastle</span><span>70%</span></div>
                     <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
                   </div>
                   <div class="skill-bar-item">
-                    <div class="skill-bar-header"><span>Teleport (Bastion)</span><span>70%</span></div>
+                    <div class="skill-bar-header"><span>Fail2ban &amp; Fermeture ports</span><span>70%</span></div>
                     <div class="progress-track"><div class="progress-fill" style="width: 70%;"></div></div>
                   </div>
                   <div class="skill-bar-item">
-                    <div class="skill-bar-header"><span>PingCastle (Audit AD)</span><span>75%</span></div>
-                    <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
-                  </div>
-                  <div class="skill-bar-item">
-                    <div class="skill-bar-header"><span>Fail2ban &amp; Fermeture ports</span><span>80%</span></div>
-                    <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
-                  </div>
-                  <div class="skill-bar-item">
-                    <div class="skill-bar-header"><span>Sauvegarde &amp; Réplication</span><span>75%</span></div>
-                    <div class="progress-track"><div class="progress-fill" style="width: 75%;"></div></div>
+                    <div class="skill-bar-header"><span>Sauvegarde et réplication</span><span>65%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="width: 65%;"></div></div>
                   </div>
                 </div>
               </div>
@@ -581,7 +578,26 @@
       </div>
     </section>
 
-    <!-- BLOC 4 : RÉALISATIONS TECHNIQUES & PROJETS -->
+    <!-- NOUVEAU BLOC : SOFT SKILLS -->
+    <section id="soft-skills">
+      <h2>Soft Skills &amp; Organisation</h2>
+      <div class="card">
+        <h3>Méthodologie, Gestion de Projet &amp; Relationnel</h3>
+        <p>Capacité à structurer les projets techniques, suivre l'avancement, produire une documentation claire et collaborer efficacement avec les équipes et métiers.</p>
+        <div class="tags">
+          <span class="tag">Agile</span>
+          <span class="tag">Teoway</span>
+          <span class="tag">Gestion de projet &amp; d'affaires</span>
+          <span class="tag">Rédaction de fiches techniques</span>
+          <span class="tag">Reporting hebdomadaire</span>
+          <span class="tag">Esprit d'équipe</span>
+          <span class="tag">Résolution d'incidents</span>
+          <span class="tag">Autonomie</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOC 5 : RÉALISATIONS TECHNIQUES & PROJETS -->
     <section id="projets">
       <h2>Réalisations Techniques &amp; Projets</h2>
       <div class="grid-2">
@@ -687,7 +703,7 @@
       </div>
     </section>
 
-    <!-- BLOC 5 : CERTIFICATIONS CPF -->
+    <!-- BLOC 6 : CERTIFICATIONS CPF -->
     <section id="certifications">
       <h2>Trajectoire &amp; Certifications (CPF)</h2>
       <div class="cert-item">
