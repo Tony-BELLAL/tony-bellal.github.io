@@ -233,10 +233,16 @@
       padding: 0.25rem 0.6rem;
       border-radius: 6px;
     }
+
+    /* Cartes projets */
+    .project-card {
+      justify-content: space-between;
+    }
     .project-meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
       font-size: 0.8rem;
       color: var(--muted);
       margin-bottom: 0.75rem;
@@ -248,6 +254,7 @@
       color: var(--amber);
     }
     .project-type.homelab { color: var(--purple); }
+    .project-type.perso-pro { color: var(--green); }
     .project-details { margin: 0.5rem 0 1rem; padding-left: 1.15rem; color: var(--muted); font-size: 0.92rem; }
     .project-details li { margin-bottom: 0.45rem; }
     .project-details strong { color: var(--text); }
@@ -374,7 +381,6 @@
         </div>
 
         <!-- ROND PHOTO EN HAUT À DROITE -->
-        <!-- Pour mettre ta photo : uploade photo.jpg sur GitHub et remplace le contenu par <img src="photo.jpg" alt="Tony Bellal" /> -->
         <div class="avatar-circle" title="Emplacement photo de profil">
           <span>Photo<br />(128×128)</span>
         </div>
@@ -578,7 +584,7 @@
       </div>
     </section>
 
-    <!-- NOUVEAU BLOC : SOFT SKILLS -->
+    <!-- BLOC 4 : SOFT SKILLS -->
     <section id="soft-skills">
       <h2>Soft Skills &amp; Organisation</h2>
       <div class="card">
@@ -597,24 +603,27 @@
       </div>
     </section>
 
-    <!-- BLOC 5 : RÉALISATIONS TECHNIQUES & PROJETS -->
+    <!-- BLOC 5 : RÉALISATION TECHNIQUE & PROJET -->
     <section id="projets">
-      <h2>Réalisations Techniques &amp; Projets</h2>
+      <h2>Réalisation Technique &amp; Projet</h2>
       <div class="grid-2">
-        <article class="card">
+
+        <!-- PROJET 1 : INFRASTRUCTURES & SÉCURITÉ -->
+        <article class="card project-card">
           <div>
             <div class="project-meta">
-              <span class="project-type">Infrastructure &amp; Sécurité</span>
-              <span>Projet Pro</span>
+              <span class="project-type">Infrastructures &amp; Sécurité</span>
+              <span>Projet scolaire</span>
             </div>
-            <h3>Infrastructure Complète, IAM, Bastion &amp; Supervision</h3>
-            <p>Déploiement d'une infrastructure complète intégrant annuaire, services réseau, accès sécurisés, durcissement et supervision.</p>
+            <h3>Déploiement d'une Infrastructure Complète, IAM, Bastion &amp; Supervision</h3>
+            <p>Mise en place d'une infrastructure complète intégrant annuaire, services réseau, accès sécurisés, durcissement et supervision.</p>
             <ul class="project-details">
-              <li><strong>Systèmes &amp; Réseau :</strong> AD, serveur web, DNS, proxy, reverse proxy, VPN, règles firewall et automatisation Cloud-Init.</li>
+              <li><strong>Systèmes &amp; Réseau :</strong> Virtualisation, AD, serveur web, DNS, proxy, reverse proxy, VPN, règles firewall et automatisation Cloud-Init.</li>
               <li><strong>Sécurité &amp; Identités :</strong> Keycloak, Teleport, PingCastle, Fail2ban, fermeture des ports et gestion des identités.</li>
-              <li><strong>Résilience &amp; Suivi :</strong> Virtualisation, sauvegarde, réplication, redondance, Zabbix et Grafana.</li>
+              <li><strong>Résilience &amp; Suivi :</strong> Sauvegarde, réplication, redondance, Zabbix et Grafana.</li>
             </ul>
             <div class="tags">
+              <span class="tag">Virtualisation</span>
               <span class="tag">Active Directory</span>
               <span class="tag">Keycloak</span>
               <span class="tag">Teleport</span>
@@ -627,23 +636,25 @@
           </div>
         </article>
 
-        <article class="card">
+        <!-- PROJET 2 : VIRTUALISATION ET MIGRATION -->
+        <article class="card project-card">
           <div>
             <div class="project-meta">
-              <span class="project-type">Virtualisation &amp; Migration</span>
+              <span class="project-type">Virtualisation et Migration</span>
               <span>RTM / Projet Pro</span>
             </div>
-            <h3>Migration des Hyperviseurs VMware vers Proxmox / XCP-ng</h3>
-            <p>Mise en place d'un PoC et suivi de projet pour remplacer l'infrastructure de virtualisation VMware.</p>
+            <h3>Migration des Hyperviseurs VMware vers Proxmox / XCP-ng &amp; Benchmarks</h3>
+            <p>Mise en place d'un PoC, suivi de projet et tests comparatifs de performance entre hyperviseurs.</p>
             <ul class="project-details">
-              <li><strong>Cadrage :</strong> Tests et comparaison Proxmox et XCP-ng sur un périmètre représentatif.</li>
-              <li><strong>Suivi :</strong> Accompagnement et suivi de projet tout au long de l'année.</li>
+              <li><strong>Tests &amp; Benchmarks :</strong> Mesure des performances pures de l'hyperviseur, des performances des machines virtuelles, des performances du cluster, etc.</li>
+              <li><strong>Migration &amp; Suivi :</strong> Remplacement progressif de l'infrastructure VMware et suivi de projet tout au long de l'année.</li>
             </ul>
             <div class="tags">
               <span class="tag">VMware</span>
               <span class="tag">Proxmox</span>
               <span class="tag">XCP-ng</span>
-              <span class="tag">PoC</span>
+              <span class="tag">Benchmark</span>
+              <span class="tag">Cluster</span>
             </div>
           </div>
           <div class="card-footer">
@@ -651,17 +662,18 @@
           </div>
         </article>
 
-        <article class="card">
+        <!-- PROJET 3 : CLOUD OVH -->
+        <article class="card project-card">
           <div>
             <div class="project-meta">
-              <span class="project-type">Cloud OVH</span>
-              <span>Projet Entreprise</span>
+              <span class="project-type perso-pro">Cloud OVH</span>
+              <span>Projet Perso / Accompagnement</span>
             </div>
-            <h3>Création d'Infrastructure Cloud d'Entreprise sur OVH</h3>
-            <p>Mise en place de l'environnement cloud d'une entreprise sur OVH.</p>
+            <h3>Création d'Infrastructure Cloud pour le Lancement d'une Entreprise sur OVH</h3>
+            <p>Accompagnement technique pour bâtir l'environnement cloud d'une entreprise lors de son lancement sur OVH.</p>
             <ul class="project-details">
-              <li><strong>Déploiement :</strong> Virtualisation, hébergement du site web et gestion de la messagerie.</li>
-              <li><strong>Protection :</strong> Mise en place des sauvegardes pour sécuriser les données.</li>
+              <li><strong>Déploiement :</strong> Virtualisation, mise en place du site web et configuration de la messagerie.</li>
+              <li><strong>Protection :</strong> Mise en place des sauvegardes pour sécuriser les données de l'activité.</li>
             </ul>
             <div class="tags">
               <span class="tag">OVH</span>
@@ -676,7 +688,8 @@
           </div>
         </article>
 
-        <article class="card">
+        <!-- PROJET 4 : HOMELAB -->
+        <article class="card project-card">
           <div>
             <div class="project-meta">
               <span class="project-type homelab">Homelab</span>
@@ -700,6 +713,7 @@
             <a href="https://github.com/Tony-BELLAL" target="_blank" rel="noopener noreferrer" class="card-link">Voir sur GitHub →</a>
           </div>
         </article>
+
       </div>
     </section>
 
